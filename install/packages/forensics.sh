@@ -2,7 +2,7 @@
 
 echo "  → Installing forensic tools..."
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   sleuthkit \
   autopsy \
   foremost \
@@ -11,34 +11,34 @@ sudo pacman -S --needed --noconfirm \
   ddrescue \
   dcfldd
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   wireshark-qt \
   tcpdump \
   nmap \
   ettercap \
   aircrack-ng
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   binwalk \
   hexedit \
   xxd \
   strings \
   file
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   rhash \
   md5deep
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   veracrypt \
   cryptsetup \
   gnupg
 
-sudo pacman -S --needed --noconfirm \
+sudo pacman -Syu --needed --noconfirm \
   libreoffice-fresh \
   zathura \
   zathura-pdf-mupdf
 
 sudo usermod -aG wireshark $USER
 
-echo "  ✓ Forensic tools installed"
+echo "Forensic tools installed"
