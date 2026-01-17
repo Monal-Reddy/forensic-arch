@@ -1,0 +1,53 @@
+#!/bin/bash
+
+options="File Manager
+Autopsy
+Wireshark
+TestDisk
+VeraCrypt
+SleuthKit Browser
+Hash Calculator
+Screenshot Evidence
+Memory Dump
+Mount Evidence
+System Tools
+Exit"
+
+chosen=$(echo "$options" | rofi -dmenu -i -p "Forensic Tools" -theme-str 'window {width: 600px;}')
+
+case "$chosen" in
+    *"File Manager"*)
+        thunar /mnt
+        ;;
+    *"Autopsy"*)
+        autopsy &
+        ;;
+    *"Wireshark"*)
+        wireshark &
+        ;;
+    *"TestDisk"*)
+        kitty -e sudo testdisk
+        ;;
+    *"VeraCrypt"*)
+        veracrypt &
+        ;;
+    *"Sleuthkit"*)
+        kitty -e fls
+        ;;
+    *"Hash Calculator"*)
+        kitty -e bash -c 'echo "Enter file path:"; read file; md5sum "$file"; sha1sum "$file"; sha256sum "$file"; read -p "Press enter to close"'
+        ;;
+    *"Screenshot"*)
+        grim -g "$(slurp)" ~/Pictures/evidence-$(date +%Y%m%d-%H%M%S).png
+        notify-send "Evidence Screenshot" "Saved to ~/Pictures/"
+        ;;
+    *"Memory Dump"*)
+        kitty -e bash -c 'sudo dd if=/dev/mem of=~/memory-dump-$(date +%Y%m%d-%H%M%S).raw bs=1M; read -p "Press enter to close"'
+        ;;
+    *"Mount Evidence"*)
+        kitty -e sudo mount-evidence-ro
+        ;;
+    *"System Tools"*)
+        rofi -show run
+        ;;
+esac

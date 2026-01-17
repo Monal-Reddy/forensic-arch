@@ -1,0 +1,45 @@
+#!/bin/bash
+
+echo "════════════════════════════════════════"
+echo "  FORENSIC EVIDENCE MOUNTER  "
+echo "════════════════════════════════════════"
+echo ""
+
+echo "Available devices:"
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT | grep -v loop
+
+echo ""
+read -p "Enter device: " device
+
+if [ -z "$device" ]; then
+  echo "Error: No device specified"
+  exit 1
+fi
+
+mkdir -p /mnt/evidence
+timestamp=$(date +%Y%m%d-%H%M%S)
+mount_point="/mnt/evidence-${timestamp}"
+sudo mkdir -p "$mount_point"
+
+echo ""
+echo "Mounting /dev/$device to $mount_point"
+
+if sudo mount -o ro,noexec,noload /dev/$device "$mount_point"; then
+  echo ""
+  echo "Successfully mounted!"
+  echo "Location: $mount_point"
+  echo ""
+  echo "To unmount: sudo umount $mount_point"
+
+  echo ""
+  read -p "Calculate device hash for verification? (y/N): " calc_hash
+  if [[ "$calc_hash" =~ ^[Yy]$ ]]; then
+    echo "Calculating SHA256 Hash (This may take a while)"
+    hash=$(sudo dd if=/dev/$device bs=1M | sha256sum | awk '{print $1}')
+    echo "SHA256: $hash" | tee "$mount_point/../${device}-hash.txt"
+    fi
+else
+  echo "Failed to mount device"
+  sudo rmdir "$mount_point"
+  exit 1
+fi

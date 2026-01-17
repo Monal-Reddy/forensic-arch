@@ -1,0 +1,84 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "   Apps";
+    display-run: "   Run";
+    display-window: " 﩯  Window";
+    sidebar-mode: true;
+}
+
+@theme "/usr/share/rofi/themes/arthur.rasi"
+
+* {
+    bg: #1e1e2ecc;
+    fg: #cdd6f4;
+    accent: #89b4fa;
+    selected: #313244;
+}
+
+window {
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;
+    width: 600px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [ inputbar, listview ];
+    padding: 12px;
+}
+
+inputbar {
+    background-color: @selected;
+    text-color: @fg;
+    border-radius: 4px;
+    padding: 8px 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    background-color: transparent;
+}
+
+entry {
+    text-color: @fg;
+    background-color: transparent;
+    placeholder: "Search...";
+    placeholder-color: #585b70;
+}
+
+listview {
+    background-color: transparent;
+    margin: 8px 0 0 0;
+    lines: 8;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @fg;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @accent;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
