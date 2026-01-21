@@ -8,16 +8,16 @@ mkdir -p ~/.config/{hypr,waybar,rofi,kitty}
 mkdir -p ~/.local/bin
 mkdir -p ~/Pictures
 
-cp -r "$SCRIPT_DIR/config/hypr/"* ~/.config/hypr/
+cp -r "$SCRIPT_DIR/install/config/hypr/"* ~/.config/hypr/
 echo "Hyprland configurations deployed"
 
-cp -r "$SCRIPT_DIR/config/waybar/"* ~/.config/waybar/
+cp -r "$SCRIPT_DIR/install/config/waybar/"* ~/.config/waybar/
 echo "Waybar configurations deployed"
 
-cp -r "$SCRIPT_DIR/config/rofi/"* ~/.config/rofi/
+cp -r "$SCRIPT_DIR/install/config/rofi/"* ~/.config/rofi/
 echo "Rofi configurations deployed"
 
-cp -r "$SCRIPT_DIR/config/kitty/"* ~/.config/kitty/
+cp -r "$SCRIPT_DIR/install/config/kitty/"* ~/.config/kitty/
 echo "Kitty configurations deployed"
 
 cp "$SCRIPT_DIR/bin/"* ~/.local/bin/
