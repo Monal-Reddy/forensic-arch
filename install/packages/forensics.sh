@@ -9,6 +9,4 @@ sudo pacman -Syu --needed --noconfirm \
   gpart \
   ddrescue
 
-sudo usermod -aG wireshark $USER
-
 echo "Forensic tools installed"
