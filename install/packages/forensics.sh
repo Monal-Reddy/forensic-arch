@@ -4,7 +4,6 @@ echo "  → Installing forensic tools..."
 
 sudo pacman -Syu --needed --noconfirm \
   sleuthkit \
-  autopsy \
   foremost \
   testdisk \
   gpart \
