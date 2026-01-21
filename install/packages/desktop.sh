@@ -32,8 +32,7 @@ sudo pacman -S --needed --noconfirm \
   slurp \
   wl-clipboard \
   swaylock \
-  swayidle \
-  wlogout
+  swayidle
 
 sudo pacman -S --needed --noconfirm \
   pipewire \
